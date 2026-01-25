@@ -1,5 +1,6 @@
 import Fastify from "fastify";
 import type { HealthResponse } from "@shared/types";
+import { problemRoutes } from "./routes/problems";
 
 const fastify = Fastify({
   logger: true,
@@ -11,6 +12,9 @@ fastify.get<{ Reply: HealthResponse }>("/health", async () => {
     timestamp: Date.now(),
   };
 });
+
+// Register routes
+fastify.register(problemRoutes);
 
 const start = async () => {
   try {
