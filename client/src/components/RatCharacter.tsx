@@ -10,12 +10,16 @@ const speechBubbles: Record<RatMood, string[]> = {
     "Give it a try!",
     "Think carefully...",
     "You've got this!",
+    "Have a go!",
   ],
   happy: [
     "Amazing work!",
-    "You're a math star!",
+    "You're a maths star!",
     "Brilliant!",
     "That's correct!",
+    "Well done!",
+    "Fantastic!",
+    "Wow! You're on fire!",
   ],
   encouraging: [
     "Almost there!",
@@ -37,7 +41,7 @@ export function RatCharacter({ mood }: RatCharacterProps) {
     <div className={`rat-character mood-${mood}`}>
       <div className="speech-bubble">{speech}</div>
       <img
-        src="/algebrat.png"
+        src="/algebrat_plain.png"
         alt="Algebrat the friendly rat teacher"
         className="rat-image"
       />
