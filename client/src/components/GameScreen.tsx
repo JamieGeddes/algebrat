@@ -5,6 +5,7 @@ import { AnswerInput } from "./AnswerInput";
 import { FeedbackDisplay } from "./FeedbackDisplay";
 import { GameControls } from "./GameControls";
 import { RatCharacter, RatMood } from "./RatCharacter";
+import { ScoreDisplay } from "./ScoreDisplay";
 
 type GameState = "loading" | "presenting" | "correct" | "incorrect" | "revealed";
 
@@ -14,6 +15,7 @@ export function GameScreen() {
   const [correctAnswer, setCorrectAnswer] = useState<number | undefined>();
   const [clearTrigger, setClearTrigger] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [score, setScore] = useState({ correct: 0, incorrect: 0 });
 
   const fetchProblem = useCallback(async () => {
     setGameState("loading");
@@ -53,6 +55,7 @@ export function GameScreen() {
 
       if (data.correct) {
         setGameState("correct");
+        setScore((prev) => ({ ...prev, correct: prev.correct + 1 }));
       } else {
         setCorrectAnswer(data.correctAnswer);
         setGameState("incorrect");
@@ -69,6 +72,7 @@ export function GameScreen() {
 
   const handleReveal = () => {
     setGameState("revealed");
+    setScore((prev) => ({ ...prev, incorrect: prev.incorrect + 1 }));
   };
 
   const handleNext = () => {
@@ -93,6 +97,7 @@ export function GameScreen() {
       <header className="game-header">
         <h1>Algebrat</h1>
         <p className="subtitle">Learn algebra with your friendly rat teacher!</p>
+        <ScoreDisplay correct={score.correct} incorrect={score.incorrect} />
       </header>
 
       <main className="game-main">

@@ -72,6 +72,7 @@ body {
   padding: 24px;
   max-width: 800px;
   margin: 0 auto;
+  position: relative;
 }
 
 .game-header {
@@ -90,6 +91,34 @@ body {
   font-size: var(--font-size-md);
   color: var(--color-text-light);
   margin-top: 4px;
+}
+
+/* Score Display */
+.score-display {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--color-surface);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-correct {
+  color: var(--color-success);
+}
+
+.score-separator {
+  color: var(--color-text-light);
+}
+
+.score-incorrect {
+  color: var(--color-error);
 }
 
 .game-main {
@@ -401,5 +430,10 @@ body {
   .game-controls button {
     min-width: 130px;
     padding: 14px 24px;
+  }
+
+  .score-display {
+    position: static;
+    margin-top: 12px;
   }
 }
