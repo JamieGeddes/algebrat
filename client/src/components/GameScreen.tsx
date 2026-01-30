@@ -1,15 +1,20 @@
 import { useState, useEffect, useCallback } from "react";
-import type { ProblemResponse, CheckAnswerResponse } from "@shared/types";
+import type { ProblemResponse, CheckAnswerResponse, Difficulty } from "@shared/types";
 import { ProblemDisplay } from "./ProblemDisplay";
 import { AnswerInput } from "./AnswerInput";
 import { FeedbackDisplay } from "./FeedbackDisplay";
 import { GameControls } from "./GameControls";
 import { RatCharacter, RatMood } from "./RatCharacter";
 import { ScoreDisplay } from "./ScoreDisplay";
+import { DifficultyBadge } from "./DifficultyBadge";
 
 type GameState = "loading" | "presenting" | "correct" | "incorrect" | "revealed";
 
-export function GameScreen() {
+interface GameScreenProps {
+  difficulty: Difficulty;
+}
+
+export function GameScreen({ difficulty }: GameScreenProps) {
   const [gameState, setGameState] = useState<GameState>("loading");
   const [problem, setProblem] = useState<ProblemResponse | null>(null);
   const [correctAnswer, setCorrectAnswer] = useState<number | undefined>();
@@ -23,7 +28,7 @@ export function GameScreen() {
     setError(null);
 
     try {
-      const response = await fetch("/api/problems/next");
+      const response = await fetch(`/api/problems/next?difficulty=${difficulty}`);
       if (!response.ok) {
         throw new Error("Failed to fetch problem");
       }
@@ -35,7 +40,7 @@ export function GameScreen() {
       setError("Could not load problem. Please try again.");
       setGameState("presenting");
     }
-  }, []);
+  }, [difficulty]);
 
   useEffect(() => {
     fetchProblem();
@@ -97,6 +102,7 @@ export function GameScreen() {
       <header className="game-header">
         <h1>Algebrat</h1>
         <p className="subtitle">Learn algebra with your friendly rat teacher!</p>
+        <DifficultyBadge difficulty={difficulty} />
         <ScoreDisplay correct={score.correct} incorrect={score.incorrect} />
       </header>
 

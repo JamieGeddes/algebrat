@@ -1,5 +1,7 @@
 // Shared types between client and server
 
+export type Difficulty = "easy" | "medium" | "hard";
+
 export interface Problem {
   id: string;
   expression: string;

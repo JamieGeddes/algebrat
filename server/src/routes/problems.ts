@@ -3,6 +3,7 @@ import type {
   ProblemResponse,
   CheckAnswerRequest,
   CheckAnswerResponse,
+  Difficulty,
 } from "@shared/types";
 import {
   generateProblem,
@@ -10,12 +11,19 @@ import {
   checkAnswer,
 } from "../services/problemGenerator";
 
+const validDifficulties: Difficulty[] = ["easy", "medium", "hard"];
+
 export async function problemRoutes(fastify: FastifyInstance) {
   // Get a new random problem
-  fastify.get<{ Reply: ProblemResponse }>(
+  fastify.get<{ Querystring: { difficulty?: string }; Reply: ProblemResponse }>(
     "/api/problems/next",
-    async () => {
-      const problem = generateProblem();
+    async (request) => {
+      const { difficulty: rawDifficulty } = request.query;
+      const difficulty: Difficulty = validDifficulties.includes(rawDifficulty as Difficulty)
+        ? (rawDifficulty as Difficulty)
+        : "easy";
+
+      const problem = generateProblem(difficulty);
       // Don't send the answer to the client
       return {
         id: problem.id,

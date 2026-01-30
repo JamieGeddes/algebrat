@@ -115,6 +115,116 @@ body {
   transform: translateY(0);
 }
 
+/* Difficulty Selector */
+.difficulty-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.difficulty-label {
+  font-size: var(--font-size-md);
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficulty-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 24px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  min-width: 140px;
+}
+
+.difficulty-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.difficulty-btn.selected {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.difficulty-emoji {
+  font-size: 32px;
+}
+
+.difficulty-name {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.difficulty-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+/* Difficulty-specific colors on selection */
+.difficulty-easy.selected {
+  border-color: var(--color-success);
+  background: #f0fff4;
+}
+
+.difficulty-medium.selected {
+  border-color: var(--color-secondary);
+  background: #fff8f0;
+}
+
+.difficulty-hard.selected {
+  border-color: var(--color-primary);
+  background: #f8f4ff;
+}
+
+/* Difficulty Badge (in-game) */
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.badge-emoji {
+  font-size: 18px;
+}
+
+.difficulty-badge-easy {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.difficulty-badge-medium {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.difficulty-badge-hard {
+  background: #ede7f6;
+  color: #5e35b1;
+}
+
 /* Game Screen Layout */
 .game-screen {
   min-height: 100vh;
@@ -495,5 +605,22 @@ body {
 
   .btn-start {
     padding: 16px 36px;
+  }
+
+  .difficulty-btn {
+    min-width: 100px;
+    padding: 12px 16px;
+  }
+
+  .difficulty-emoji {
+    font-size: 24px;
+  }
+
+  .difficulty-name {
+    font-size: var(--font-size-sm);
+  }
+
+  .difficulty-desc {
+    font-size: 12px;
   }
 }
