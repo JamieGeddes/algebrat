@@ -6,9 +6,9 @@ interface StartScreenProps {
 }
 
 const difficultyOptions: { value: Difficulty; emoji: string; label: string; description: string }[] = [
-  { value: "easy", emoji: "🌱", label: "Easy", description: "Addition & Subtraction" },
-  { value: "medium", emoji: "🌿", label: "Medium", description: "Plus Multiplication" },
-  { value: "hard", emoji: "🌳", label: "Hard", description: "Two-Step Problems" },
+  { value: "easy", emoji: "🌱", label: "Easy", description: "Multiplication" },
+  { value: "medium", emoji: "🌿", label: "Medium", description: "Two-Step Equations" },
+  { value: "hard", emoji: "🌳", label: "Hard", description: "Variables on Both Sides" },
   { value: "expert", emoji: "🏔️", label: "Expert", description: "Brackets & Division" },
 ];
 
