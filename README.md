@@ -17,8 +17,9 @@ Algebrat is an educational web app that teaches algebra to children aged 9-11. A
 | **Easy** | Multiplication | `3x = 15` |
 | **Medium** | Two-step equations | `4x + 7 = 31` |
 | **Hard** | Variables on both sides | `3x + 5 = x + 13` |
+| **Expert** | Brackets and division | `3(x + 2) = x + 16`, `x/4 + 3 = 8` |
 
-At medium and hard levels, easier problems are occasionally mixed in (30% chance) to reinforce foundational skills.
+At medium, hard and expert levels, easier problems are occasionally mixed in (30% chance) to reinforce foundational skills.
 
 ## The Rat Teacher
 

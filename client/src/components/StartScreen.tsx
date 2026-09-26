@@ -9,6 +9,7 @@ const difficultyOptions: { value: Difficulty; emoji: string; label: string; desc
   { value: "easy", emoji: "🌱", label: "Easy", description: "Addition & Subtraction" },
   { value: "medium", emoji: "🌿", label: "Medium", description: "Plus Multiplication" },
   { value: "hard", emoji: "🌳", label: "Hard", description: "Two-Step Problems" },
+  { value: "expert", emoji: "🏔️", label: "Expert", description: "Brackets & Division" },
 ];
 
 export function StartScreen({ onStart }: StartScreenProps) {

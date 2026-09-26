@@ -194,6 +194,11 @@ body {
   background: #f8f4ff;
 }
 
+.difficulty-expert.selected {
+  border-color: #c62828;
+  background: #fff5f5;
+}
+
 /* Difficulty Badge (in-game) */
 .difficulty-badge {
   display: inline-flex;
@@ -223,6 +228,11 @@ body {
 .difficulty-badge-hard {
   background: #ede7f6;
   color: #5e35b1;
+}
+
+.difficulty-badge-expert {
+  background: #ffebee;
+  color: #c62828;
 }
 
 /* Game Screen Layout */

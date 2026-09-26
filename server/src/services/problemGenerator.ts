@@ -54,11 +54,51 @@ const hardTemplates: ProblemTemplate[] = [
   },
 ];
 
+// Expert: Brackets and division (a(x + b) = c, a(x + b) = cx + d, x/a + b = c)
+const expertTemplates: ProblemTemplate[] = [
+  // a(x + b) = c (expand or divide first)
+  () => {
+    const a = Math.floor(Math.random() * 4) + 2; // 2-5
+    const answer = Math.floor(Math.random() * 9) + 2; // 2-10
+    const b = Math.floor(Math.random() * 8) + 1; // 1-8
+    const c = a * (answer + b);
+    return { expression: `${a}(x + ${b}) = ${c}`, answer };
+  },
+  // a(x - b) = c (answer > b keeps c positive)
+  () => {
+    const a = Math.floor(Math.random() * 4) + 2; // 2-5
+    const b = Math.floor(Math.random() * 5) + 1; // 1-5
+    const answer = b + Math.floor(Math.random() * 9) + 2; // b+2 to b+10
+    const c = a * (answer - b);
+    return { expression: `${a}(x - ${b}) = ${c}`, answer };
+  },
+  // a(x + b) = cx + d (brackets with variables on both sides, a > c)
+  () => {
+    const answer = Math.floor(Math.random() * 9) + 2; // 2-10
+    const a = Math.floor(Math.random() * 4) + 3; // 3-6
+    const c = Math.floor(Math.random() * (a - 1)) + 1; // 1 to (a-1)
+    const b = Math.floor(Math.random() * 6) + 1; // 1-6
+    const d = (a - c) * answer + a * b; // solve: ax + ab = cx + d → (a-c)x = d - ab
+    const right = c === 1 ? "x" : `${c}x`;
+    return { expression: `${a}(x + ${b}) = ${right} + ${d}`, answer };
+  },
+  // x/a + b = c (division)
+  () => {
+    const a = Math.floor(Math.random() * 4) + 2; // 2-5
+    const quotient = Math.floor(Math.random() * 9) + 2; // 2-10
+    const answer = a * quotient;
+    const b = Math.floor(Math.random() * 10) + 1; // 1-10
+    const c = quotient + b;
+    return { expression: `x/${a} + ${b} = ${c}`, answer };
+  },
+];
+
 // Templates specific to each difficulty (for weighted selection)
 const primaryTemplates: Record<Difficulty, ProblemTemplate[]> = {
   easy: easyTemplates,
   medium: mediumTemplates,
   hard: hardTemplates,
+  expert: expertTemplates,
 };
 
 // Easier templates to mix in occasionally for variety
@@ -66,6 +106,7 @@ const easierTemplates: Record<Difficulty, ProblemTemplate[]> = {
   easy: [],
   medium: easyTemplates,
   hard: [...easyTemplates, ...mediumTemplates],
+  expert: [...mediumTemplates, ...hardTemplates],
 };
 
 // In-memory store for current problems (keyed by ID)
