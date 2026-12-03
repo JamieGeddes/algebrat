@@ -11,7 +11,7 @@ import {
   checkAnswer,
 } from "../services/problemGenerator";
 
-const validDifficulties: Difficulty[] = ["easy", "medium", "hard"];
+const validDifficulties: Difficulty[] = ["easy", "medium", "hard", "expert"];
 
 export async function problemRoutes(fastify: FastifyInstance) {
   // Get a new random problem

@@ -8,6 +8,7 @@ const difficultyInfo: Record<Difficulty, { emoji: string; label: string }> = {
   easy: { emoji: "🌱", label: "Easy" },
   medium: { emoji: "🌿", label: "Medium" },
   hard: { emoji: "🌳", label: "Hard" },
+  expert: { emoji: "🏔️", label: "Expert" },
 };
 
 export function DifficultyBadge({ difficulty }: DifficultyBadgeProps) {
